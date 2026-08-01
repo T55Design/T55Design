@@ -1328,25 +1328,320 @@ footer{
 
 /* Animation douce pour toutes les sections */
 
-section{
+/* section{
     animation:fadeUp .8s ease;
 }
-/* Styles pour les téléphones */
-@media screen and (max-width: 768px) {
-    body {
-        background: #0B1120;
-    }
+@media (max-width:768px){
 
-    .container {
-        width: 95%;
-        padding: 15px;
-    }
+header{
+    padding:15px 20px;
+}
 
-    h1 {
-        font-size: 28px;
-    }
+#nav-menu{
+    display:none;
+}
 
-    .menu {
-        flex-direction: column;
+.hero{
+    flex-direction:column;
+    text-align:center;
+}
+
+.hero-content{
+    width:100%;
+}
+
+.hero-image img{
+    width:280px;
+}
+
+.about-container{
+    flex-direction:column;
+}
+
+.service-grid{
+    grid-template-columns:1fr;
+}
+
+.gallery{
+    grid-template-columns:1fr;
+}
+
+.skills-container{
+    width:100%;
+}
+
+.testimonial-container{
+    flex-direction:column;
+}
+
+.contact-container{
+    flex-direction:column;
+}
+
+footer{
+    text-align:center;
+} */
+
+/* ===========================
+   TABLETTE
+=========================== */
+
+@media(max-width:900px){
+
+
+.hero{
+
+flex-direction:column;
+
+}
+
+
+.hero-content h1{
+
+font-size:45px;
+
+}
+
+
+.about-container{
+
+grid-template-columns:1fr;
+
+}
+
+
+}
+/* ===========================
+   TELEPHONE
+=========================== */
+
+
+@media(max-width:600px){
+
+
+body{
+
+overflow-x:hidden;
+
+}
+
+
+header{
+
+padding:20px;
+
+}
+
+
+.logo{
+
+font-size:24px;
+
+}
+
+
+.hero{
+
+padding:100px 20px;
+
+text-align:center;
+
+}
+
+
+.hero-content h1{
+
+font-size:35px;
+
+}
+
+
+.hero-content h2{
+
+font-size:18px;
+
+}
+
+
+.hero-image img{
+
+width:280px;
+
+}
+
+
+section{
+
+padding:70px 20px;
+
+}
+
+
+section h2{
+
+font-size:32px;
+
+}
+
+
+
+}
+/* =====================================
+        MENU MOBILE RESPONSIVE
+===================================== */
+
+
+.menu-toggle{
+
+display:none;
+
+font-size:32px;
+
+cursor:pointer;
+
+color:white;
+
+}
+
+
+
+/* TABLETTE + MOBILE */
+
+@media(max-width:900px){
+
+
+
+header{
+
+padding:20px 5%;
+
+}
+
+
+
+.contact-btn{
+
+display:none;
+
+}
+
+
+
+.menu-toggle{
+
+display:block;
+
+}
+
+
+
+/* MENU CACHÉ */
+
+nav{
+
+position:absolute;
+
+top:80px;
+
+left:0;
+
+width:100%;
+
+background:#0b1120;
+
+opacity:0;
+
+visibility:hidden;
+
+transition:.4s;
+
+border-bottom:1px solid rgba(255,255,255,.1);
+z-index:1000;
+
+}
+
+nav.active{
+
+opacity:1;
+
+visibility:visible;
+
+}
+
+/* MENU OUVERT */
+
+nav.active{
+
+display:block;
+
+}
+
+
+
+nav ul{
+
+display:flex;
+
+flex-direction:column;
+
+gap:25px;
+
+padding:30px;
+
+text-align:center;
+
+}
+
+
+
+nav ul li a{
+
+font-size:18px;
+
+}
+
+
+
+}
+/* Fenêtre plein écran */
+.image-modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+/* Image */
+.image-modal img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:12px;
+    animation:zoom .3s ease;
+}
+
+/* Bouton fermer */
+.close-modal{
+    position:absolute;
+    top:20px;
+    right:35px;
+    color:#fff;
+    font-size:45px;
+    cursor:pointer;
+}
+
+@keyframes zoom{
+    from{
+        transform:scale(.5);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
     }
 }

@@ -19,7 +19,7 @@ window.addEventListener("load", () => {
 
             },1000);
 
-        },2500);
+        },1500);
 
     }
 
@@ -82,6 +82,18 @@ if(menuToggle && navMenu){
         link.addEventListener("click",()=>{
 
             navMenu.classList.remove("active");
+            document.addEventListener("click",(e)=>{
+
+    if(
+        !navMenu.contains(e.target) &&
+        !menuToggle.contains(e.target)
+    ){
+
+        navMenu.classList.remove("active");
+
+    }
+
+});
 
         });
 
@@ -116,7 +128,11 @@ function reveal(){
 
 }
 
-window.addEventListener("scroll",reveal);
+window.addEventListener("scroll",()=>{
+
+    requestAnimationFrame(reveal);
+
+});
 
 reveal();
 
@@ -125,21 +141,21 @@ reveal();
           COMPTEURS
 =====================================*/
 
+
 const counters = document.querySelectorAll(".counter");
 
-const animateCounters = ()=>{
+let counterStarted = false;
+
+function animateCounters(){
 
     counters.forEach(counter=>{
 
-        const target = +counter.dataset.target;
-
+        const target = Number(counter.dataset.target);
         let count = 0;
-
-        const speed = target / 100;
 
         const update = ()=>{
 
-            count += speed;
+            count += target / 100;
 
             if(count < target){
 
@@ -159,9 +175,36 @@ const animateCounters = ()=>{
 
     });
 
-};
+}
 
-animateCounters();
+
+const counterObserver = new IntersectionObserver((entries)=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting && !counterStarted){
+
+            animateCounters();
+
+            counterStarted = true;
+
+        }
+
+    });
+
+},{
+    threshold:0.5
+});
+
+
+const stats = document.querySelector("#stats");
+
+if(stats){
+
+    counterObserver.observe(stats);
+
+}
+
 
 
 /*=====================================
@@ -176,10 +219,11 @@ const observer = new IntersectionObserver((entries)=>{
 
         if(entry.isIntersecting){
 
-            entry.target.style.animationPlayState = "running";
+    entry.target.style.animationPlayState = "running";
 
-        }
+    entry.target.classList.add("show");
 
+}
     });
 
 },{
