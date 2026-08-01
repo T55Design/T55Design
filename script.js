@@ -1,203 +1,195 @@
-// window.addEventListener("load",()=>{
+/*=====================================
+        LOADER
+=====================================*/
 
-// setTimeout(()=>{
+window.addEventListener("load", () => {
 
-// document.getElementById("loader").style.opacity="0";
+    const loader = document.getElementById("loader");
 
-// document.getElementById("loader").style.visibility="hidden";
+    if(loader){
 
-// },2500);
+        setTimeout(() => {
 
-// });
-// const btn=document.getElementById("scrollTop");
+            loader.style.opacity = "0";
+            loader.style.visibility = "hidden";
 
-// window.onscroll=function(){
+            setTimeout(() => {
 
-// if(document.documentElement.scrollTop>400){
+                loader.remove();
 
-// btn.style.display="block";
+            },1000);
 
-// }else{
+        },2500);
 
-// btn.style.display="none";
-
-// }
-
-// }
-
-// btn.onclick=function(){
-
-// window.scrollTo({
-
-// top:0,
-
-// behavior:"smooth"
-
-// });
-
-// }
-// ======================
-// LOADER
-// ======================
-
-
-window.addEventListener("load",()=>{
-
-
-const loader=document.getElementById("loader");
-
-
-setTimeout(()=>{
-
-
-loader.style.opacity="0";
-
-
-setTimeout(()=>{
-
-loader.style.display="none";
-
-
-},1000);
-
-
-
-},2500);
-
-
+    }
 
 });
 
 
+/*=====================================
+      BOUTON RETOUR EN HAUT
+=====================================*/
 
+const scrollBtn = document.getElementById("scrollTop");
 
-// ======================
-// SCROLL TOP
-// ======================
+if(scrollBtn){
 
+    window.addEventListener("scroll", () => {
 
-const scrollBtn=document.getElementById("scrollTop");
+        if(window.scrollY > 400){
 
+            scrollBtn.style.display = "flex";
 
-window.addEventListener("scroll",()=>{
+        }else{
 
+            scrollBtn.style.display = "none";
 
-if(window.scrollY>500){
+        }
 
-scrollBtn.style.display="block";
+    });
 
-}
+    scrollBtn.addEventListener("click", () => {
 
-else{
+        window.scrollTo({
 
-scrollBtn.style.display="none";
+            top:0,
+            behavior:"smooth"
+
+        });
+
+    });
 
 }
 
 
-});
-
-
-
-scrollBtn.onclick=()=>{
-
-
-window.scrollTo({
-
-top:0,
-
-behavior:"smooth"
-
-
-});
-
-
-};
-
-
-
-
-
-// ==========================
-// MENU MOBILE
-// ==========================
+/*=====================================
+        MENU MOBILE
+=====================================*/
 
 const menuToggle = document.querySelector(".menu-toggle");
 const navMenu = document.querySelector("#nav-menu");
 
+if(menuToggle && navMenu){
 
-menuToggle.addEventListener("click", () => {
+    menuToggle.addEventListener("click", () => {
 
-    navMenu.classList.toggle("active");
+        navMenu.classList.toggle("active");
 
-});
+    });
 
+    document.querySelectorAll("#nav-menu a").forEach(link=>{
 
+        link.addEventListener("click",()=>{
 
-// ======================
-// COMPTEURS
-// ======================
+            navMenu.classList.remove("active");
 
+        });
 
-const counters=document.querySelectorAll(".counter");
-
-
-counters.forEach(counter=>{
-
-
-let target=parseInt(counter.innerText);
-
-let count=0;
-
-
-let interval=setInterval(()=>{
-
-
-count+=1;
-
-
-counter.innerText=count;
-
-
-
-if(count>=target){
-
-
-clearInterval(interval);
-
+    });
 
 }
-},10);
-
-});
-// MENU MOBILE
-
-// const menuToggle = document.querySelector(".menu-toggle");
-// console.log(menuToggle);
-
-// const navMenu = document.querySelector("#nav-menu");
 
 
-// menuToggle.addEventListener("click",()=>{
+/*=====================================
+      ANIMATION AU SCROLL
+=====================================*/
+
+const reveals = document.querySelectorAll(
+".reveal,.reveal-left,.reveal-right,.reveal-zoom"
+);
+
+function reveal(){
+
+    const trigger = window.innerHeight - 120;
+
+    reveals.forEach(item=>{
+
+        const top = item.getBoundingClientRect().top;
+
+        if(top < trigger){
+
+            item.classList.add("active");
+
+        }
+
+    });
+
+}
+
+window.addEventListener("scroll",reveal);
+
+reveal();
 
 
-// navMenu.classList.toggle("active");
+/*=====================================
+          COMPTEURS
+=====================================*/
 
+const counters = document.querySelectorAll(".counter");
 
-// });
-document.addEventListener("DOMContentLoaded",()=>{
+const animateCounters = ()=>{
 
+    counters.forEach(counter=>{
 
-const menuToggle = document.querySelector(".menu-toggle");
+        const target = +counter.dataset.target;
 
-const navMenu = document.querySelector("#nav-menu");
+        let count = 0;
 
+        const speed = target / 100;
 
-menuToggle.onclick=function(){
+        const update = ()=>{
 
-navMenu.classList.toggle("active");
+            count += speed;
+
+            if(count < target){
+
+                counter.innerText = Math.floor(count);
+
+                requestAnimationFrame(update);
+
+            }else{
+
+                counter.innerText = target + "+";
+
+            }
+
+        };
+
+        update();
+
+    });
 
 };
 
+animateCounters();
+
+
+/*=====================================
+      ANIMATION DES BARRES
+=====================================*/
+
+const bars = document.querySelectorAll(".progress-bar");
+
+const observer = new IntersectionObserver((entries)=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+            entry.target.style.animationPlayState = "running";
+
+        }
+
+    });
+
+},{
+    threshold:0.4
+});
+
+bars.forEach(bar=>{
+
+    bar.style.animationPlayState = "paused";
+
+    observer.observe(bar);
 
 });

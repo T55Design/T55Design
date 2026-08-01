@@ -2,6 +2,9 @@
 <html lang="fr">
 
 <head>
+    <link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="icon" href="images/logo.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,9 +31,11 @@
 
     <div class="loader-logo">
 
-        <span class="t55">@T55</span>
+        <span class="t55">
+            <img src="images/2026_07_09_07_42_IMG_5287.PNG" alt="Jonathan Talondola" loading="lazy">
+        </span>
 
-        <span class="design">Design</span>
+        <!-- <span class="design">Design</span> -->
 
     </div>
 
@@ -77,7 +82,7 @@
 
 
 
-<a href="#contact" class="btn contact-btn">
+<a href="#ct" class="btn contact-btn">
 
 Me contacter
 
@@ -117,7 +122,7 @@ Me contacter
                 <a href="#portfolio" class="btn">Voir mes projets</a>
 
                 <!-- <a href="#" class="btn-outline">Télécharger mon CV</a> -->
-                <a href="DOCUMENTS/CV @T55.pdf" 
+                <a href="DOCUMENTS/@T55_Design cv.pdf" 
 download 
 class="btn-outline">
 Télécharger mon CV
@@ -129,7 +134,7 @@ Télécharger mon CV
 
         <div class="hero-image">
 
-            <img src="IMAGES/T55_Design.png" alt="Jonathan Talondola">
+            <img src="IMAGES/T55_Design.png" alt="Jonathan Talondola" loading="lazy">
 
         </div>
 
@@ -138,7 +143,7 @@ Télécharger mon CV
     <!-- ================= A PROPOS ================= -->
 
     
-    <section id="about">
+    <section id="about" class="reveal">
 
 <h2>À propos de moi</h2>
 
@@ -146,7 +151,7 @@ Télécharger mon CV
 
 <div class="about-image">
 
-<img src="IMAGES/T55_Design 2.png">
+<img src="IMAGES/T55_Design 2.png" alt="Jonathan Talondola" loading="lazy">
 
 </div>
 
@@ -207,7 +212,7 @@ Mon objectif est de transformer chaque idée en une identité visuelle forte et 
     <!-- ================= SERVICES ================= -->
 
    
-<section id="services">
+<section id="services" class="reveal">
 
 <h2>Mes Services</h2>
 
@@ -255,7 +260,7 @@ Création de flyers, affiches, bannières et contenus pour réseaux sociaux.
 
 </div>
 
-<div class="card">
+<div class="card reveal-zoom">
 
 <h3>Développement Web</h3>
 
@@ -275,7 +280,7 @@ Sites vitrines modernes, responsives et optimisés pour le référencement.
 
     <!-- ================= COMPETENCES ================= -->
 
-<section id="skills">
+<section id="skills" class="reveal">
 
     <h2>Mes Compétences</h2>
 
@@ -379,15 +384,16 @@ Sites vitrines modernes, responsives et optimisés pour le référencement.
     </div>
 
 </section>
-<section id="stats">
+<section id="stats" class="reveal">
 
 <h2>Quelques chiffres</h2>
 
 <div class="stats-container">
 
-<div class="stat">
+<div class="stat reveal-left">
 
-<h3 class="counter">250</h3>
+<!-- <h3 class="counter">250</h3> -->
+ <h3 class="counter" data-target="250">0</h3>
 
 <p>Projets réalisés</p>
 
@@ -395,7 +401,8 @@ Sites vitrines modernes, responsives et optimisés pour le référencement.
 
 <div class="stat">
 
-<h3 class="counter">180</h3>
+<!-- <h3 class="counter">180</h3> -->
+ <h3 class="counter" data-target="180">0</h3>
 
 <p>Clients satisfaits</p>
 
@@ -403,7 +410,8 @@ Sites vitrines modernes, responsives et optimisés pour le référencement.
 
 <div class="stat">
 
-<h3 class="counter">3</h3>
+<!-- <h3 class="counter">3</h3> -->
+ <h3 class="counter" data-target="3">0</h3>
 
 <p>Années d'expérience</p>
 
@@ -411,7 +419,9 @@ Sites vitrines modernes, responsives et optimisés pour le référencement.
 
 <div class="stat">
 
-<h3 class="counter">00</h3>
+<!-- <h3 class="counter">00</h3> -->
+
+<h3 class="counter" data-target="0">0</h3>
 
 <p>Prix remportés</p>
 
@@ -424,7 +434,7 @@ Sites vitrines modernes, responsives et optimisés pour le référencement.
     <!-- ================= PORTFOLIO ================= -->
 
     
-<section id="portfolio">
+<section id="portfolio" class="reveal">
 
 <h2>Mes Réalisations</h2>
 
@@ -451,7 +461,7 @@ Voir
 
 </div>
 
-<div class="project">
+<div class="project reveal">
 
 <img src="IMAGES/GHOST CAR.jpg" alt="Affiche">
 
@@ -465,10 +475,18 @@ Conception d'une affiche moderne pour une campagne.
 
 </p>
 
-<a href="javascript:void(0)" class="project-btn"
+<!-- <a href="javascript:void(0)" class="project-btn"
 onclick="openImage('IMAGES/GHOST CAR.jpg')">
 Voir
-</a>
+</a> -->
+<button
+class="project-btn"
+type="button"
+onclick="openImage('IMAGES/GHOST CAR.jpg')">
+
+Voir
+
+</button>
 
 </div>
 
@@ -572,7 +590,7 @@ Voir
     <!-- ================= TEMOIGNAGES ================= -->
 
 
-    <section id="testimonials">
+    <section id="testimonials" class="reveal">
 
     <h2>Ils m'ont fait confiance</h2>
 
@@ -610,7 +628,7 @@ Voir
 
         </div>
 
-        <div class="testimonial-card">
+        <div class="testimonial-card reveal-right">
 
             <img src="IMAGES/WhatsApp Image 2026-07-07 at 11.04.31.jpeg" alt="Client">
 
@@ -628,7 +646,7 @@ Voir
 
     </div>
 
-<section id="contact">
+<section id="contact" class="reveal">
 
     <h2>Contactez-moi</h2>
 
@@ -638,13 +656,20 @@ Voir
 
             <h3>Discutons de votre projet</h3>
 
-            <p>Vous avez une idée ? Créons ensemble quelque chose d'exceptionnel.</p>
+            <p>
+<i class="fas fa-envelope"></i>
+jonathantalondola55@gmail.com
+</p>
 
-            <p>jonathantalondola55@gmail.com</p>
+<p>
+<i class="fas fa-phone"></i>
++243 974 711 730
+</p>
 
-            <p>+243 974 711 730</p>
-
-            <p>Goma, RDC</p>
+<p>
+<i class="fas fa-location-dot"></i>
+Goma, RDC
+</p>
 
         </div>
 
@@ -682,34 +707,37 @@ Voir
     </div>
 
 </section>
-
-    <footer>
+<footer>
 
 <div class="footer-content">
 
 <h3>@T55 Design</h3>
 
 <p>
-
 Designer Graphiste • UI Designer • Développeur Web
-
 </p>
 
 <div class="socials">
 
-<a href="#">Facebook</a>
+<a href="https://www.facebook.com/share/1G4WekriZ8/?mibextid=wwXlfr" target="_blank">
+    <i class="fab fa-facebook-f"></i>
+</a>
 
-<a href="#">Instagram</a>
+<a href="https://www.instagram.com/jonathan_t55?igsh=NmozMm9kMWJsZ2Ni&utm_source=qr" target="_blank">
+    <i class="fab fa-instagram"></i>
+</a>
 
-<!-- <a href="#">LinkedIn</a> -->
+<a href="https://www.github.com/jonathantalondola" target="_blank">
+    <i class="fab fa-github"></i>
 
-<a href="#">GitHub</a>
+</a>
 
 </div>
 
 <p class="copyright">
 
-© 2026 @T55 Design — Tous droits réservés.
+© 2026 Jonathan TALONDOLA.
+Tous droits réservés.
 
 </p>
 
