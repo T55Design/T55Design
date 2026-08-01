@@ -1,3 +1,4 @@
+
 /* ===================================================
         @T55 DESIGN PORTFOLIO
         STYLE.CSS
@@ -1329,4 +1330,23 @@ footer{
 
 section{
     animation:fadeUp .8s ease;
+}
+/* Styles pour les téléphones */
+@media screen and (max-width: 768px) {
+    body {
+        background: #0B1120;
+    }
+
+    .container {
+        width: 95%;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .menu {
+        flex-direction: column;
+    }
 }
