@@ -6,22 +6,22 @@ window.addEventListener("load", () => {
 
     const loader = document.getElementById("loader");
 
-    if(loader){
+    if (!loader) return;
+
+    // Petit délai pour laisser voir l'animation
+    setTimeout(() => {
+
+        loader.style.opacity = "0";
+        loader.style.visibility = "hidden";
+        loader.style.pointerEvents = "none";
 
         setTimeout(() => {
 
-            loader.style.opacity = "0";
-            loader.style.visibility = "hidden";
+            loader.remove();
 
-            setTimeout(() => {
+        }, 600);
 
-                loader.remove();
-
-            },1000);
-
-        },1500);
-
-    }
+    }, 800);
 
 });
 
@@ -32,17 +32,17 @@ window.addEventListener("load", () => {
 
 const scrollBtn = document.getElementById("scrollTop");
 
-if(scrollBtn){
+if (scrollBtn) {
 
     window.addEventListener("scroll", () => {
 
-        if(window.scrollY > 400){
+        if (window.scrollY > 400) {
 
-            scrollBtn.style.display = "flex";
+            scrollBtn.classList.add("show");
 
-        }else{
+        } else {
 
-            scrollBtn.style.display = "none";
+            scrollBtn.classList.remove("show");
 
         }
 
@@ -52,15 +52,14 @@ if(scrollBtn){
 
         window.scrollTo({
 
-            top:0,
-            behavior:"smooth"
+            top: 0,
+            behavior: "smooth"
 
         });
 
     });
 
 }
-
 
 /*=====================================
         MENU MOBILE
@@ -69,38 +68,44 @@ if(scrollBtn){
 const menuToggle = document.querySelector(".menu-toggle");
 const navMenu = document.querySelector("#nav-menu");
 
-if(menuToggle && navMenu){
+if (menuToggle && navMenu) {
 
+    // Ouvrir / fermer le menu
     menuToggle.addEventListener("click", () => {
 
         navMenu.classList.toggle("active");
+        menuToggle.classList.toggle("active");
 
     });
 
-    document.querySelectorAll("#nav-menu a").forEach(link=>{
+    // Fermer le menu lorsqu'on clique sur un lien
+    document.querySelectorAll("#nav-menu a").forEach(link => {
 
-        link.addEventListener("click",()=>{
+        link.addEventListener("click", () => {
 
             navMenu.classList.remove("active");
-            document.addEventListener("click",(e)=>{
-
-    if(
-        !navMenu.contains(e.target) &&
-        !menuToggle.contains(e.target)
-    ){
-
-        navMenu.classList.remove("active");
-
-    }
-
-});
+            menuToggle.classList.remove("active");
 
         });
 
     });
 
-}
+    // Fermer le menu lorsqu'on clique en dehors
+    document.addEventListener("click", (e) => {
 
+        if (
+            !navMenu.contains(e.target) &&
+            !menuToggle.contains(e.target)
+        ) {
+
+            navMenu.classList.remove("active");
+            menuToggle.classList.remove("active");
+
+        }
+
+    });
+
+}
 
 /*=====================================
       ANIMATION AU SCROLL
@@ -141,37 +146,38 @@ reveal();
           COMPTEURS
 =====================================*/
 
-
 const counters = document.querySelectorAll(".counter");
 
 let counterStarted = false;
+function animateCounters() {
 
-function animateCounters(){
+    counters.forEach(counter => {
 
-    counters.forEach(counter=>{
+        const target = parseInt(counter.dataset.target);
 
-        const target = Number(counter.dataset.target);
-        let count = 0;
+        let current = 0;
 
-        const update = ()=>{
+        const increment = Math.max(1, Math.ceil(target / 80));
 
-            count += target / 100;
+        function updateCounter() {
 
-            if(count < target){
+            current += increment;
 
-                counter.innerText = Math.floor(count);
+            if (current < target) {
 
-                requestAnimationFrame(update);
+                counter.textContent = current;
 
-            }else{
+                requestAnimationFrame(updateCounter);
 
-                counter.innerText = target + "+";
+            } else {
+
+                counter.textContent = target + "+";
 
             }
 
-        };
+        }
 
-        update();
+        updateCounter();
 
     });
 
@@ -187,6 +193,8 @@ const counterObserver = new IntersectionObserver((entries)=>{
             animateCounters();
 
             counterStarted = true;
+            
+            counterObserver.unobserve(entry.target);
 
         }
 
@@ -202,6 +210,11 @@ const stats = document.querySelector("#stats");
 if(stats){
 
     counterObserver.observe(stats);
+
+}
+else{
+
+    console.warn("Section #stats introuvable.");
 
 }
 
@@ -237,3 +250,53 @@ bars.forEach(bar=>{
     observer.observe(bar);
 
 });
+/*=====================================
+        FORMULAIRE CONTACT
+=====================================*/
+
+// Initialisation EmailJS
+emailjs.init("eQMZElVi0HZYXKon8");
+
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+
+    contactForm.addEventListener("submit", function (e) {
+
+        e.preventDefault();
+
+        const btn = this.querySelector("button");
+
+        const oldText = btn.textContent;
+
+        btn.textContent = "Envoi en cours...";
+        btn.disabled = true;
+
+        emailjs.sendForm(
+
+            "service_t55design",
+            "template_pj4kt5y",
+            this
+
+        ).then(() => {
+
+            alert("✅ Votre message a été envoyé avec succès.");
+
+            this.reset();
+
+        }).catch((error) => {
+
+            console.error(error);
+
+            alert("❌ L'envoi a échoué. Veuillez réessayer.");
+
+        }).finally(() => {
+
+            btn.textContent = oldText;
+            btn.disabled = false;
+
+        });
+
+    });
+
+}

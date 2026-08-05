@@ -5,7 +5,7 @@
     <link
 rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link rel="icon" href="images/logo.png">
+    <link rel="icon" href="IMAGES/logo.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -22,6 +22,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
 </head>
 
@@ -32,7 +33,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     <div class="loader-logo">
 
         <span class="t55">
-            <img src="images/2026_07_09_07_42_IMG_5287.PNG" alt="Jonathan Talondola" loading="lazy">
+            <img src="IMAGES/2026_07_09_07_42_IMG_5287.PNG" alt="Jonathan Talondola" loading="lazy">
         </span>
 
         <!-- <span class="design">Design</span> -->
@@ -82,7 +83,9 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
 
 
-<a href="#ct" class="btn contact-btn">
+<a href="#contact" class="btn contact-btn">
+    Me contacter
+</a>
 
 Me contacter
 
@@ -645,7 +648,7 @@ Voir
         </div>
 
     </div>
-
+    </section>
 <section id="contact" class="reveal">
 
     <h2>Contactez-moi</h2>
@@ -673,7 +676,7 @@ Goma, RDC
 
         </div>
 
-        <form id="contactForm">
+        <form id="contactForm" autocomplete="off">
 
             <input
                 type="text"
@@ -754,15 +757,7 @@ Tous droits réservés.
 <script src="script.js"></script>
 <script>
 
-document.getElementById("contactForm").addEventListener("submit", function(e){
 
-    e.preventDefault();
-
-    alert("Merci ! Votre message a été envoyé.");
-
-    this.reset();
-
-});
 
 </script>
 
@@ -771,7 +766,21 @@ document.getElementById("contactForm").addEventListener("submit", function(e){
 
     <span class="close-modal" onclick="closeImage()">&times;</span>
 
-    <img id="modalImage" src="" alt="Image">
+    <button
+        id="prevBtn"
+        class="nav-btn prev"
+        type="button">
+        ❮
+    </button>
+
+    <img id="modalImage" src="" alt="Projet">
+
+    <button
+        id="nextBtn"
+        class="nav-btn next"
+        type="button">
+        ❯
+    </button>
 
 </div>
 
