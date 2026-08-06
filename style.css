@@ -2307,3 +2307,8 @@ body.light .stat:hover h3{
     color:#54acbf;
 }
 
+body.light .logo{
+    font-size:30px;
+    font-weight:800;
+    color:rgba(0,0,0,.15);
+}
