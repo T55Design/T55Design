@@ -2280,45 +2280,30 @@ body.light .theme-toggle{
     background:#E2E8F0;
 
 }
-#testimonials{
+body.light #testimonials{
     background:#E2E8F0;
 }
-#skills{
-    background:#E2E8F0;
-    position:relative;
-    overflow:hidden;
-}
-
-#services{
+body.light #skills{
     background:#E2E8F0;
     position:relative;
     overflow:hidden;
 }
 
-.stat h3{
+body.light #services{
+    background:#E2E8F0;
+    position:relative;
+    overflow:hidden;
+}
+
+body.light .stat h3{
     font-size:55px;
     color:#111827;
     margin-bottom:12px;
     transition:.4s;
 }
 
-.stat:hover h3{
+body.light .stat:hover h3{
     transform:scale(1.15);
     color:#54acbf;
 }
-/* body.light h1,
-body.light h2,
-body.light h3,
-body.light h4,
-body.light h5,
-body.light h6,
-body.light p,
-body.light span,
-body.light li,
-body.light a,
-body.light label,
-body.light summary{
 
-    color:#c6d0e6;
-
-} */
