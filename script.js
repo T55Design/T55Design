@@ -300,3 +300,239 @@ if (contactForm) {
     });
 
 }
+function openGallery(images){
+
+    let current = 0;
+
+    const popup = window.open("", "_blank");
+
+    popup.document.write(`
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+<meta charset="UTF-8">
+<title>Portfolio - T55 Design</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+background:#0B1120;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+font-family:Arial,sans-serif;
+
+}
+
+.container{
+
+position:relative;
+width:90%;
+height:90%;
+
+}
+
+img{
+
+width:100%;
+height:100%;
+object-fit:contain;
+transition:.4s;
+
+}
+
+button{
+
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+border:none;
+background:rgba(0,0,0,.6);
+color:#fff;
+font-size:35px;
+width:60px;
+height:60px;
+cursor:pointer;
+border-radius:50%;
+transition:.3s;
+
+}
+
+button:hover{
+
+background:#00BFFF;
+
+}
+
+.prev{
+
+left:20px;
+
+}
+
+.next{
+
+right:20px;
+
+}
+
+.close{
+
+position:absolute;
+top:20px;
+right:20px;
+width:45px;
+height:45px;
+font-size:22px;
+
+}
+
+.counter{
+
+position:absolute;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+color:white;
+font-size:18px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<button class="prev">&#10094;</button>
+
+<img id="galleryImage">
+
+<button class="next">&#10095;</button>
+
+<button class="close">✕</button>
+
+<div class="counter"></div>
+
+</div>
+
+<script>
+
+const images=${JSON.stringify(images)};
+
+let current=0;
+
+const image=document.getElementById("galleryImage");
+
+const counter=document.querySelector(".counter");
+
+function show(){
+
+image.src=images[current];
+
+counter.innerHTML=(current+1)+" / "+images.length;
+
+}
+
+show();
+
+document.querySelector(".next").onclick=()=>{
+
+current=(current+1)%images.length;
+
+show();
+
+}
+
+document.querySelector(".prev").onclick=()=>{
+
+current=(current-1+images.length)%images.length;
+
+show();
+
+}
+
+document.querySelector(".close").onclick=()=>{
+
+window.close();
+
+}
+
+document.onkeydown=(e)=>{
+
+if(e.key==="ArrowRight"){
+
+current=(current+1)%images.length;
+
+show();
+
+}
+
+if(e.key==="ArrowLeft"){
+
+current=(current-1+images.length)%images.length;
+
+show();
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
+
+`);
+}
+
+/*=====================================
+        DARK / LIGHT MODE
+=====================================*/
+
+const themeToggle = document.getElementById("themeToggle");
+
+const body = document.body;
+
+// Vérifie si un thème est enregistré
+if(localStorage.getItem("theme") === "light"){
+
+    body.classList.add("light");
+
+    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+
+}
+
+themeToggle.addEventListener("click",()=>{
+
+    body.classList.toggle("light");
+
+    if(body.classList.contains("light")){
+
+        localStorage.setItem("theme","light");
+
+        themeToggle.innerHTML='<i class="fas fa-sun"></i>';
+
+    }else{
+
+        localStorage.setItem("theme","dark");
+
+        themeToggle.innerHTML='<i class="fas fa-moon"></i>';
+
+    }
+
+});
+
