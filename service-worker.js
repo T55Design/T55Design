@@ -6,7 +6,7 @@ const filesToCache = [
     "./style.css",
     "./script.js",
     "./manifest.json",
-    "./images/T55_Design.png"
+    "./images/2026_07_09_07_42_IMG_5287.png"
 ];
 
 
