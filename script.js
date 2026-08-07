@@ -1,68 +1,35 @@
-/* =========================================================
-@T55 DESIGN PORTFOLIO
-SCRIPT.JS
-VERSION MOBILE OPTIMISÉE
-========================================================= */
-
-
-/* =========================================================
-1. INITIALISATION
-========================================================= */
-
 document.addEventListener("DOMContentLoaded", () => {
-
 
 console.log("🚀 @T55 Design Portfolio chargé");
 
 
-
 /* =====================================================
-        PWA SERVICE WORKER
+        2. LOADER
 ===================================================== */
 
+const loader = document.getElementById("loader");
 
-if ("serviceWorker" in navigator) {
-
+if (loader) {
 
     window.addEventListener("load", () => {
 
+        setTimeout(() => {
 
-        navigator.serviceWorker
-        .register("./service-worker.js")
+            loader.style.opacity = "0";
+            loader.style.visibility = "hidden";
+            loader.style.pointerEvents = "none";
 
+            setTimeout(() => {
 
-        .then(() => {
+                loader.remove();
 
+            }, 500);
 
-            console.log(
-                "✅ Application T55 Design installable"
-            );
-
-
-        })
-
-
-        .catch(error => {
-
-
-            console.error(
-                "Erreur Service Worker :",
-                error
-            );
-
-
-        });
-
+        }, 800);
 
     });
 
-
 }
-    /* =====================================================
-            2. LOADER
-    ===================================================== */
-const loader = document.getElementById
-
     /* =====================================================
             3. BOUTON RETOUR EN HAUT
     ===================================================== */
@@ -1303,8 +1270,43 @@ const loader = document.getElementById
 
 
 console.log(
-    "✅ Toutes les fonctions @T55 Design sont initialisées."
+"✅ Toutes les fonctions @T55 Design sont initialisées."
 );
+
+});
+
+/* =====================================================
+        PWA SERVICE WORKER
+===================================================== */
+
+if ("serviceWorker" in navigator) {
+
+window.addEventListener("load",()=>{
+
+
+navigator.serviceWorker
+.register("./service-worker.js")
+
+
+.then(()=>{
+
+console.log(
+"✅ PWA T55 Design activée"
+);
+
+})
+
+
+.catch(error=>{
+
+console.error(
+"Service Worker erreur :",
+error
+);
+
+});
 
 
 });
+
+}
