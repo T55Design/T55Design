@@ -1,4 +1,4 @@
-const CACHE_NAME = "t55-design-v2";
+const CACHE_NAME = "./images/2026_07_09_07_42_IMG_5287.png";
 
 const filesToCache = [
     "./",
