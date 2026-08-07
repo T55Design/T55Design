@@ -2159,6 +2159,7 @@ rgba(255,255,255,.08)
 );
 
 background-size:200% 200%;
+
 transition:.4s;
 }
 
@@ -2453,4 +2454,158 @@ nav ul li a i{
     margin-right:8px;
     color:var(--secondary);
     font-size:16px;
+}
+
+/* =====================================
+      CONTROLES FLOTTANTS HORIZONTAUX
+===================================== */
+
+
+.floating-controls{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    display:flex !important;
+
+    flex-direction:row !important;
+
+    flex-wrap:nowrap;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:12px;
+
+    z-index:9999;
+
+}
+
+
+/* Taille commune */
+
+.floating-controls .theme-toggle,
+.floating-controls #lang-toggle,
+.floating-controls #scrollTop{
+
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+
+/* MODE SOMBRE */
+
+.floating-controls .theme-toggle{
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+}
+
+
+
+/* LANGUE */
+
+.floating-controls #lang-toggle{
+
+    padding:0;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+}
+
+
+
+/* SCROLL */
+
+.floating-controls #scrollTop{
+
+    position:static;
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:none;
+
+    background:#2563EB;
+
+}
+
+
+/* HOVER */
+
+.floating-controls button:hover,
+.floating-controls .theme-toggle:hover{
+
+    transform:translateY(-5px);
+
+}
+
+
+/* MODE CLAIR */
+
+body.light .floating-controls #lang-toggle{
+
+    color:#111827;
+
+    background:#E2E8F0;
+
+}
+
+
+body.light .floating-controls .theme-toggle{
+
+    color:#111827;
+
+    background:#E2E8F0;
+
+}
+
+
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.floating-controls{
+
+    right:15px;
+
+    bottom:20px;
+
+    gap:8px;
+
+}
+
+
+.floating-controls .theme-toggle,
+.floating-controls #lang-toggle,
+.floating-controls #scrollTop{
+
+    width:40px;
+
+    height:40px;
+
+}
+
 }
