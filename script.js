@@ -4,28 +4,28 @@ console.log("🚀 @T55 Design Portfolio chargé");
 
 
 /* =====================================================
-        2. LOADER
+        LOADER
 ===================================================== */
 
 const loader = document.getElementById("loader");
 
-if (loader) {
+if(loader){
 
-    window.addEventListener("load", () => {
+    window.addEventListener("load",()=>{
 
-        setTimeout(() => {
+        setTimeout(()=>{
 
-            loader.style.opacity = "0";
-            loader.style.visibility = "hidden";
-            loader.style.pointerEvents = "none";
+            loader.classList.add("hide");
 
-            setTimeout(() => {
+            setTimeout(()=>{
 
                 loader.remove();
 
-            }, 500);
+            },600);
 
-        }, 800);
+
+        },2500);
+
 
     });
 
@@ -1324,14 +1324,3 @@ loader.classList.add("hide");
 
 });
 
-window.addEventListener("load",()=>{
-
-    const loader = document.getElementById("loader");
-
-    setTimeout(()=>{
-
-        loader.classList.add("hide");
-
-    },2500);
-
-});
