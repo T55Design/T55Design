@@ -1937,7 +1937,7 @@ top:0;
 left:0;
 width:100%;
 height:100vh;
-background:#011c40;
+background:rgba(0,0,0,0.9);
 display:flex;
 flex-direction:column;
 justify-content:center;
@@ -1971,7 +1971,7 @@ overflow:hidden;
 
 height:100%;
 width:0;
-background:#54acbf;
+background:rgba(0,0,0,0.9);
 animation:loading 3s forwards;
 
 }
