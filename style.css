@@ -22,6 +22,7 @@
 :root{
 
     /* MODE SOMBRE PAR DEFAUT */
+    --bg2:#111827;
     --primary:#2563EB;
     --secondary:#38BDF8;
 
@@ -126,7 +127,7 @@ img{
     }
 }
 
-@keyframes pulse{
+@keyframes pulseIcon{
     0%{
         box-shadow:0 0 0 rgba(56,189,248,.4);
     }
@@ -298,22 +299,70 @@ nav ul li a:hover::after{
 }
 
 .hero-image{
-    flex:1;
+    position:relative;
     display:flex;
     justify-content:center;
+    align-items:center;
+}
+
+.hero-image::before{
+    content:"";
+    position:absolute;
+    width:460px;
+    height:460px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#54acbf,#26658c,#023859);
+    filter:blur(80px);
+    opacity:.35;
+    animation:pulseGlow 6s ease-in-out infinite;
+    z-index:-1;
 }
 
 .hero-image img{
     width:430px;
-    border-radius:30px;
-    border:5px solid rgba(255,255,255,.08);
-    box-shadow:0 30px 80px rgba(0,0,0,.4);
-    animation:float 5s ease-in-out infinite;
-    transition:.5s;
+    max-width:100%;
+    border-radius:25px;
+    object-fit:cover;
+
+    border:4px solid rgba(255,255,255,.12);
+
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(10px);
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.45),
+        0 0 40px rgba(84,172,191,.20);
+
+    opacity:1;
+
+    transition:
+        opacity .6s ease,
+        transform .5s ease,
+        box-shadow .5s ease;
+
+    animation:
+        float 5s ease-in-out infinite;
 }
 
 .hero-image img:hover{
-    transform:scale(1.05);
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:
+        0 35px 80px rgba(0,0,0,.50),
+        0 0 60px rgba(84,172,191,.45);
+}
+
+@keyframes pulseGlow{
+
+    0%,100%{
+        transform:scale(.95);
+        opacity:.30;
+    }
+
+    50%{
+        transform:scale(1.08);
+        opacity:.55;
+    }
+
 }
 /*======================================
           SECTION A PROPOS
@@ -413,7 +462,7 @@ nav ul li a:hover::after{
 =======================================*/
 
 #services{
-    background:#0B1120;
+    background:var(--bg);
     position:relative;
     overflow:hidden;
 }
@@ -520,7 +569,7 @@ nav ul li a:hover::after{
 =======================================*/
 
 #portfolio{
-    background:#111827;
+    background:var(--bg-secondary);
     position:relative;
     overflow:hidden;
 }
@@ -641,7 +690,7 @@ nav ul li a:hover::after{
 =============================*/
 
 #skills{
-    background:#0B1120;
+    background:var(--bg);
     position:relative;
     overflow:hidden;
 }
@@ -2067,7 +2116,7 @@ box-shadow:
 
 summary::after{
 
-animation:pulse 2s infinite;
+animation:pulseIcon 2s infinite;
 
 }
 
@@ -2110,15 +2159,11 @@ rgba(255,255,255,.08)
 );
 
 background-size:200% 200%;
-
 transition:.4s;
-
 }
 
 details:hover{
-
 background-position:right center;
-
 }
 
 /*=====================================
@@ -2126,72 +2171,44 @@ background-position:right center;
 =====================================*/
 
 .theme-toggle{
-
     width:45px;
     height:45px;
-
     border-radius:50%;
-
     display:flex;
     justify-content:center;
     align-items:center;
-
     cursor:pointer;
-
     background:rgba(255,255,255,.08);
-
     color:#fff;
-
     transition:.3s;
-
 }
 
 .theme-toggle:hover{
-
     transform:rotate(180deg);
-
     background:#2563EB;
-
 }
 
 /*=====================================
         LIGHT MODE
 =====================================*/
 
-
 body.light{
-
     --bg:#F8FAFC;
-
     --bg2:#FFFFFF;
-
     --white:#0F172A;
-
     --text:#334155;
-
     --card:#FFFFFF;
-
     --border:#E2E8F0;
-
     --input:#FFFFFF;
-
     --shadow:rgba(0,0,0,.15);
-
 }
-
-
 
 /* HEADER */
 
 body.light header{
-
     background:rgba(255,255,255,.75);
-
     border-color:#E2E8F0;
-
 }
-
-
 
 /* SECTIONS */
 
@@ -2199,12 +2216,8 @@ body.light #about,
 body.light #portfolio,
 body.light #stats,
 body.light #contact{
-
     background:var(--bg2);
-
 }
-
-
 
 /* CARTES */
 
@@ -2213,73 +2226,46 @@ body.light .info-box,
 body.light .stat,
 body.light .testimonial-card,
 body.light details{
-
     background:var(--card);
-
     border:1px solid var(--border);
-
     color:var(--white);
-
 }
-
-
 
 /* TEXTES */
 
 body.light p{
-
     color:var(--text);
-
 }
-
-
 
 /* FORMULAIRE */
 
 body.light input,
 body.light textarea{
-
     background:#fff;
-
     color:#111827;
-
     border:1px solid #CBD5E1;
-
 }
-
-
 
 /* NAV MOBILE */
 
 body.light nav{
-
     background:#ffffff;
-
 }
-
-
 
 /* FOOTER */
 
 body.light footer{
-
     background:#E2E8F0;
-
     color:#111827;
-
 }
-
-
 
 /* BOUTON THEME */
 
 body.light .theme-toggle{
-
     color:#111827;
-
     background:#E2E8F0;
-
 }
+
 body.light #testimonials{
     background:#E2E8F0;
 }
@@ -2310,5 +2296,161 @@ body.light .stat:hover h3{
 body.light .logo{
     font-size:30px;
     font-weight:800;
-    color:rgba(0,0,0,.15);
+    color:#0F172A;
+}
+
+body.light .menu-toggle{
+color:var(--text);
+}
+
+body.light .project-overlay p{
+    color:white;
+    line-height:1.8;
+    margin-bottom:20px;}
+
+body.light .project-overlay h3{
+    font-size:24px;
+    margin-bottom:12px;
+    color:white;}
+
+body.light .project:hover{
+    transform:translateY(-12px);
+    border-color:#38BDF8;
+    box-shadow:black;
+}
+
+body.light .progress{
+    width:100%;
+    height:14px;
+    background:#dbe0e7;
+    border-radius:50px;
+    overflow:hidden;
+    position:relative;
+}
+
+body.light .info-box:hover{
+    transform:translateY(-10px) scale(1.03);
+    background:#38BDF8;
+    border-color:#2563EB;
+    box-shadow:0 15px 35px rgba(37,99,235,.35);
+}
+/*=====================================
+        LANGUAGE TOGGLE
+=====================================*/
+
+.language-switcher{
+    display:flex;
+    align-items:center;
+}
+
+#lang-toggle{
+    padding:10px 18px;
+    border:none;
+    border-radius:30px;
+    background:rgba(255,255,255,.08);
+    color:var(--white);
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.35s ease;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+#lang-toggle:hover{
+    background:#54acbf;
+    color:#fff;
+    transform:translateY(-2px);
+}
+
+body.light #lang-toggle{
+    background:#E2E8F0;
+    color:#111827;
+}
+
+body.light #lang-toggle:hover{
+    background:#26658c;
+    color:#fff;
+}
+
+#projectImage{
+    transition: opacity .4s ease;
+}
+#heroPhoto{
+    transition: opacity .4s ease;
+}
+/* =================================
+   ROLE ANIMATION FR / EN
+================================= */
+
+.typing-role{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    font-size:30px;
+    font-weight:500;
+    color:var(--text);
+}
+
+/* Français visible par défaut */
+
+.en-role{
+    display:none;
+}
+
+
+/* Animation des mots */
+
+.typing-role span:nth-child(1){
+    animation-delay:0s;
+}
+
+.typing-role span:nth-child(2){
+    animation-delay:3s;
+}
+
+.typing-role span:nth-child(3){
+    animation-delay:6s;
+}
+
+
+/* Quand le site passe en anglais */
+
+body.english .fr-role{
+    display:none;
+}
+
+body.english .en-role{
+    display:block;
+}
+
+#job-title span{
+    margin:0 5px;
+}
+
+@keyframes wordAppear{
+    from{
+        opacity:0;
+        transform:translateY(30px) scale(.8);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+
+}
+nav ul li a i{
+    margin-right:8px;
+    color:var(--secondary);
+    transition:.3s;
+}
+
+nav ul li a:hover i{
+    transform:translateY(-3px) rotate(10deg);
+}
+
+nav ul li a i{
+    margin-right:8px;
+    color:var(--secondary);
+    font-size:16px;
 }

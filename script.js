@@ -300,204 +300,6 @@ if (contactForm) {
     });
 
 }
-function openGallery(images){
-
-    let current = 0;
-
-    const popup = window.open("", "_blank");
-
-    popup.document.write(`
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-
-<meta charset="UTF-8">
-<title>Portfolio - T55 Design</title>
-
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-body{
-
-background:#0B1120;
-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-overflow:hidden;
-font-family:Arial,sans-serif;
-
-}
-
-.container{
-
-position:relative;
-width:90%;
-height:90%;
-
-}
-
-img{
-
-width:100%;
-height:100%;
-object-fit:contain;
-transition:.4s;
-
-}
-
-button{
-
-position:absolute;
-top:50%;
-transform:translateY(-50%);
-border:none;
-background:rgba(0,0,0,.6);
-color:#fff;
-font-size:35px;
-width:60px;
-height:60px;
-cursor:pointer;
-border-radius:50%;
-transition:.3s;
-
-}
-
-button:hover{
-
-background:#00BFFF;
-
-}
-
-.prev{
-
-left:20px;
-
-}
-
-.next{
-
-right:20px;
-
-}
-
-.close{
-
-position:absolute;
-top:20px;
-right:20px;
-width:45px;
-height:45px;
-font-size:22px;
-
-}
-
-.counter{
-
-position:absolute;
-bottom:20px;
-left:50%;
-transform:translateX(-50%);
-color:white;
-font-size:18px;
-
-}
-
-</style>
-
-</head>
-
-<body>
-
-<div class="container">
-
-<button class="prev">&#10094;</button>
-
-<img id="galleryImage">
-
-<button class="next">&#10095;</button>
-
-<button class="close">✕</button>
-
-<div class="counter"></div>
-
-</div>
-
-<script>
-
-const images=${JSON.stringify(images)};
-
-let current=0;
-
-const image=document.getElementById("galleryImage");
-
-const counter=document.querySelector(".counter");
-
-function show(){
-
-image.src=images[current];
-
-counter.innerHTML=(current+1)+" / "+images.length;
-
-}
-
-show();
-
-document.querySelector(".next").onclick=()=>{
-
-current=(current+1)%images.length;
-
-show();
-
-}
-
-document.querySelector(".prev").onclick=()=>{
-
-current=(current-1+images.length)%images.length;
-
-show();
-
-}
-
-document.querySelector(".close").onclick=()=>{
-
-window.close();
-
-}
-
-document.onkeydown=(e)=>{
-
-if(e.key==="ArrowRight"){
-
-current=(current+1)%images.length;
-
-show();
-
-}
-
-if(e.key==="ArrowLeft"){
-
-current=(current-1+images.length)%images.length;
-
-show();
-
-}
-
-}
-
-</script>
-
-</body>
-
-</html>
-
-`);
-}
 
 /*=====================================
         DARK / LIGHT MODE
@@ -507,32 +309,273 @@ const themeToggle = document.getElementById("themeToggle");
 
 const body = document.body;
 
-// Vérifie si un thème est enregistré
+
 if(localStorage.getItem("theme") === "light"){
 
     body.classList.add("light");
 
-    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    if(themeToggle){
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    }
 
 }
 
-themeToggle.addEventListener("click",()=>{
 
-    body.classList.toggle("light");
+if(themeToggle){
 
-    if(body.classList.contains("light")){
+    themeToggle.addEventListener("click",()=>{
 
-        localStorage.setItem("theme","light");
+        body.classList.toggle("light");
 
-        themeToggle.innerHTML='<i class="fas fa-sun"></i>';
 
-    }else{
+        if(body.classList.contains("light")){
 
-        localStorage.setItem("theme","dark");
+            localStorage.setItem("theme","light");
 
-        themeToggle.innerHTML='<i class="fas fa-moon"></i>';
+            themeToggle.innerHTML='<i class="fas fa-sun"></i>';
+
+        }else{
+
+            localStorage.setItem("theme","dark");
+
+            themeToggle.innerHTML='<i class="fas fa-moon"></i>';
+
+        }
+
+    });
+
+}
+/*=====================================
+      CHANGEMENT AUTOMATIQUE PHOTO HERO
+=====================================*/
+
+const heroPhoto = document.getElementById("heroPhoto");
+
+if(heroPhoto){
+
+    const photos = [
+        "images/T55_Design.png",
+        "images/2026_07_09_07_42_IMG_5287.PNG"
+    ];
+
+    let index = 0;
+
+    setInterval(()=>{
+
+        index++;
+
+        if(index >= photos.length){
+            index = 0;
+        }
+
+        console.log("Nouvelle image :", photos[index]);
+
+        heroPhoto.style.opacity = 0;
+
+setTimeout(()=>{
+
+heroPhoto.src = photos[index];
+
+heroPhoto.style.opacity = 1;
+
+},400);
+
+    },4000);
+
+}
+/*=====================================
+      LANGUAGE TOGGLE
+=====================================*/
+
+const langToggle = document.getElementById("lang-toggle");
+
+let currentLang = localStorage.getItem("language") || "fr";
+
+function changeLanguage(lang){
+
+    document.querySelectorAll("[data-fr]").forEach(element=>{
+
+if(element.id !== "job-title"){
+
+    element.childNodes[element.childNodes.length-1].textContent = element.dataset[lang];
+
+}
+
+    });
+ setTimeout(()=>{
+        animateTitle(lang);
+    },1200);
+
+    currentLang = lang;
+
+    localStorage.setItem("language", lang);
+
+
+    if(langToggle){
+
+        langToggle.textContent = lang === "fr"
+        ? "🇫🇷 FR"
+        : "🇬🇧 EN";
 
     }
 
-});
+}
+function animateTitle(lang){
+
+    const title = document.getElementById("job-title");
+
+    if(!title) return;
+
+
+    const text = title.dataset[lang];
+
+    const words = text.split("•").map(word => word.trim());
+
+
+    title.innerHTML = "";
+
+
+    words.forEach((word,index)=>{
+
+        const span = document.createElement("span");
+
+        span.textContent = word;
+
+        span.style.display="inline-block";
+
+
+        span.style.animation =
+`wordAppear 1.5s cubic-bezier(.22,1,.36,1) forwards ${index * 1.5}s`;
+
+        title.appendChild(span);
+
+
+        if(index < words.length - 1){
+
+            title.appendChild(
+                document.createTextNode(" • ")
+            );
+
+        }
+
+    });
+
+}
+
+changeLanguage(currentLang);
+animateTitle(currentLang);
+
+
+if(langToggle){
+
+    langToggle.addEventListener("click",()=>{
+
+        changeLanguage(currentLang === "fr" ? "en" : "fr");
+
+    });
+
+}
+
+function changeGallery(){
+
+    let galleryFR = [
+        'images/CHARTE GRAPHIQUE T55 PRO.PNG',
+        'images/charte-iluminar.jpeg',
+        'images/CHARTE3.png',
+        'images/CHARTE4.png'
+    ];
+
+    let galleryEN = [
+        'images/T55 BRAND GUIDELINES.PNG',
+        'images/ILUMINAR BRAND GUIDELINE.JPEG',
+        'images/BRAND3.png',
+        'images/BRAND4.png'
+    ];
+
+    if(currentLang === "en"){
+        openGallery(galleryEN);
+    }else{
+        openGallery(galleryFR);
+    }
+
+}
+
+/*=====================================
+      CHANGEMENT AUTOMATIQUE PHOTO PROJET
+=====================================*/
+
+let galleryImages = [];
+let currentIndex = 0;
+
+
+function openGallery(images){
+
+    galleryImages = images;
+    currentIndex = 0;
+
+    showGalleryImage();
+
+    document.getElementById("imageModal").style.display = "flex";
+
+}
+
+
+function showGalleryImage(){
+
+    document.getElementById("modalImage").src = galleryImages[currentIndex];
+
+}
+
+
+function nextImage(){
+
+    currentIndex++;
+
+    if(currentIndex >= galleryImages.length){
+        currentIndex = 0;
+    }
+
+    showGalleryImage();
+
+}
+
+
+function prevImage(){
+
+    currentIndex--;
+
+    if(currentIndex < 0){
+        currentIndex = galleryImages.length - 1;
+    }
+
+    showGalleryImage();
+
+}
+
+
+function closeImage(){
+
+    document.getElementById("imageModal").style.display = "none";
+
+}
+
+
+// boutons
+document.getElementById("nextBtn").onclick = nextImage;
+document.getElementById("prevBtn").onclick = prevImage;
+
+
+// fermeture en cliquant dehors
+window.onclick = function(event){
+
+    const modal = document.getElementById("imageModal");
+
+    if(event.target === modal){
+
+        closeImage();
+
+    }
+
+}
+
 

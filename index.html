@@ -2,10 +2,11 @@
 <html lang="fr">
 
 <head>
+    
     <link
 rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link rel="icon" href="IMAGES/logo.png">
+    <link rel="icon" type="image/png" href="image/logo.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -32,7 +33,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
     <div class="loader-logo">
 
-        <img src="IMAGES/2026_07_09_07_42_IMG_5287.PNG" alt="T55 Design">
+        <img src="images/2026_07_09_07_42_IMG_5287.PNG" alt="T55 Design">
 
     </div>
 
@@ -48,15 +49,10 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
 </div>
 
-</div>
-
-   
-
     <header>
 
-
 <div class="logo">
- <!-- <img src="IMAGES/2026_07_09_07_42_IMG_5287.PNG" alt="Jonathan Talondola" loading="lazy"> -->
+
 @T55<span>Design</span>
 
 </div>
@@ -65,44 +61,87 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     <i class="fas fa-moon"></i>
 </div>
 
+<div class="language-switcher">
+    <button id="lang-toggle">
+        🇫🇷 FR
+    </button>
+</div>
+
 <nav id="nav-menu">
 
 <ul>
 
-<li><a href="#home">Accueil</a></li>
+<li>
+    <a href="#home"
+    data-fr="Accueil"
+    data-en="Home">
 
-<li><a href="#about">À propos</a></li>
+        <i class="fa-solid fa-house"></i>
+        Accueil
 
-<li><a href="#services">Services</a></li>
+    </a>
+</li>
 
-<li><a href="#skills">Compétences</a></li>
+<li><a href="#about"
+   data-fr="À propos"
+   data-en="About">
 
-<li><a href="#portfolio">Portfolio</a></li>
+   <i class="fa-solid fa-user"></i>
+   À propos
+</a></li>
 
-<li><a href="#contact">Contact</a></li>
+<li><a href="#services"
+   data-fr="Services"
+   data-en="Services">
+
+   <i class="fa-solid fa-briefcase"></i>
+   Services
+</a></li>
+
+<li><a href="#skills"
+   data-fr="Compétences"
+   data-en="Skills">
+
+   <i class="fa-solid fa-code"></i>
+   Compétences
+</a></li>
+
+<li><a href="#portfolio"
+   data-fr="Portfolio"
+   data-en="Portfolio">
+
+   <i class="fa-solid fa-images"></i>
+   Portfolio
+</a></li>
+
+<li><a href="#contact"
+   data-fr="Contact"
+   data-en="Contact">
+
+   <i class="fa-solid fa-envelope"></i>
+   Contact
+</a></li>
 
 </ul>
 
 </nav>
 
-
-
-<a href="#contact" class="btn contact-btn">
-    Me contacter
+<a href="#contact"
+   class="btn contact-btn"
+   data-fr="Me contacter"
+   data-en="Contact me">
+   Me contacter
 </a>
 
-Me contacter
+<p
+   data-fr="Me contacter"
+   data-en="Contact me">
+   Me contacter
+</p>
 
-</a>
-
-
-
-<div class="menu-toggle">
-
-☰
-
-</div>
-
+<button class="menu-toggle" aria-label="Menu">
+    <i class="fas fa-bars"></i>
+</button>
 
 </header>
     <!-- ================= HERO ================= -->
@@ -111,62 +150,95 @@ Me contacter
 
         <div class="hero-content">
 
-            <p>Bonjour Je suis</p>
+            <p
+   data-fr="Bonjour Je suis"
+   data-en="Hello, I am">
+   Bonjour Je suis
+</p>
 
-            <h1>Jonathan TALONDOLA</h1>
+            <h1
+   data-fr="Jonathan TALONDOLA"
+   data-en="Jonathan TALONDOLA">
+   Jonathan TALONDOLA
+</h1>
 
-            <h2>Designer Graphiste • UI Designer • Développeur Web</h2>
+           <h2 id="job-title"
+data-fr="Designer Graphiste • UI Designer • Développeur Web"
+data-en="Graphic Designer • UI Designer • Web Developer">
 
-            <p>
+Designer Graphiste • UI Designer • Développeur Web
 
-                Je conçois des identités visuelles modernes, des affiches professionnelles,
-                des interfaces élégantes et des sites web performants.
+</h2>
+            <p
+   data-fr="Je conçois des identités visuelles modernes, des affiches professionnelles, des interfaces élégantes et des sites web performants."
+   data-en="I create modern visual identities, professional posters, elegant interfaces, and high-performance websites.">
+   
+   Je conçois des identités visuelles modernes, des affiches professionnelles,
+   des interfaces élégantes et des sites web performants.
 
-            </p>
+</p>
 
             <div class="buttons">
 
-                <a href="#portfolio" class="btn">Voir mes projets</a>
+                <a href="#portfolio"
+   class="btn"
+   data-fr="Voir mes projets"
+   data-en="View my projects">
+   Voir mes projets
+</a>
 
                 <!-- <a href="#" class="btn-outline">Télécharger mon CV</a> -->
-                <a href="DOCUMENTS/@T55_Design cv.pdf" 
-download 
-class="btn-outline">
-Télécharger mon CV
+               <a href="DOCUMENTS/@T55_Design cv.pdf"
+   download
+   class="btn-outline"
+   data-fr="Télécharger mon CV"
+   data-en="Download my CV">
+   Télécharger mon CV
 </a>
 
             </div>
 
         </div>
 
-        <div class="hero-image">
-
-            <img src="IMAGES/T55_Design.png" alt="Jonathan Talondola" loading="lazy">
-
-        </div>
+       <div class="hero-image">
+    <img
+        id="heroPhoto"
+        src="images/T55_Design.png"
+        alt="Jonathan Talondola"
+        loading="lazy">
+</div>
 
     </section>
 
     <!-- ================= A PROPOS ================= -->
 
-    
     <section id="about" class="reveal">
 
-<h2>À propos de moi</h2>
+<h2
+   data-fr="À propos de moi"
+   data-en="About me">
+   À propos de moi
+</h2>
 
 <div class="about-container">
 
 <div class="about-image">
 
-<img src="IMAGES/T55_Design 2.png" alt="Jonathan Talondola" loading="lazy">
+<img src="images/T55_Design 2.png" alt="Jonathan Talondola" loading="lazy">
 
 </div>
 
 <div class="about-text">
 
-<h3>Designer Graphiste & Développeur Web</h3>
+<h3
+   data-fr="Designer Graphiste & Développeur Web"
+   data-en="Graphic Designer & Web Developer">
+   Designer Graphiste & Développeur Web
+</h3>
 
-<p>
+<p
+   data-fr="Je suis Jonathan Talondola, passionné par la création graphique, le branding et le développement web moderne. Mon objectif est de transformer chaque idée en une identité visuelle forte et un site web performant."
+   data-en="I am Jonathan Talondola, passionate about graphic design, branding, and modern web development. My goal is to transform every idea into a strong visual identity and a high-performance website.">
 
 Je suis Jonathan Talondola, passionné par la création graphique, le branding et le développement web moderne.
 
@@ -180,7 +252,11 @@ Mon objectif est de transformer chaque idée en une identité visuelle forte et 
 
 <h4>+250</h4>
 
-<p>Projets réalisés</p>
+<p
+   data-fr="Projets réalisés"
+   data-en="Completed projects">
+   Projets réalisés
+</p>
 
 </div>
 
@@ -188,23 +264,43 @@ Mon objectif est de transformer chaque idée en une identité visuelle forte et 
 
 <h4>+180</h4>
 
-<p>Clients satisfaits</p>
+<p
+   data-fr="Clients satisfaits"
+   data-en="Satisfied clients">
+   Clients satisfaits
+</p>
 
 </div>
 
 <div class="info-box">
 
-<h4>3 ans</h4>
+<h4
+   data-fr="3 ans"
+   data-en="3 years">
+   3 ans
+</h4>
 
-<p>d'expérience</p>
+<p
+   data-fr="d'expérience"
+   data-en="of experience">
+   d'expérience
+</p>
 
 </div>
 
 <div class="info-box">
 
-<h4>Disponible</h4>
+<h4
+   data-fr="Disponible"
+   data-en="Available">
+   Disponible
+</h4>
 
-<p>Freelance</p>
+<p
+   data-fr="Freelance"
+   data-en="Freelancer">
+   Freelance
+</p>
 
 </div>
 
@@ -218,66 +314,109 @@ Mon objectif est de transformer chaque idée en une identité visuelle forte et 
 
     <!-- ================= SERVICES ================= -->
 
-   
 <section id="services" class="reveal">
 
-<h2>Mes Services</h2>
+<h2
+   data-fr="Mes Services"
+   data-en="My Services">
+   Mes Services
+</h2>
 
 <div class="service-grid">
 
 <div class="card">
 
-<h3>Logo Design</h3>
+<h3
+   data-fr="Logo Design"
+   data-en="Logo Design">
+   Logo Design
+</h3>
 
-<p>
+<p
+   data-fr="Création de logos professionnels uniques et mémorables adaptés à votre entreprise."
+   data-en="Creation of unique and memorable professional logos tailored to your business.">
 
 Création de logos professionnels uniques et mémorables adaptés à votre entreprise.
 
 </p>
 
-<span class="service-tag">Branding</span>
+<span class="service-tag"
+      data-fr="Branding"
+      data-en="Branding">
+    Branding
+</span>
 
 </div>
 
 <div class="card">
 
-<h3>UI/UX Design</h3>
+<h3
+   data-fr="UI/UX Design"
+   data-en="UI/UX Design">
+   UI/UX Design
+</h3>
 
-<p>
+<p
+   data-fr="Conception d'interfaces modernes pour applications mobiles et sites web."
+   data-en="Design of modern interfaces for mobile applications and websites.">
 
 Conception d'interfaces modernes pour applications mobiles et sites web.
 
 </p>
 
-<span class="service-tag">Interface</span>
+<span class="service-tag"
+      data-fr="Interface"
+      data-en="Interface">
+    Interface
+</span>
 
 </div>
 
 <div class="card">
 
-<h3>Affiches Publicitaires</h3>
+<h3
+   data-fr="Affiches Publicitaires"
+   data-en="Advertising Posters">
+   Affiches Publicitaires
+</h3>
 
-<p>
+<p
+   data-fr="Création de flyers, affiches, bannières et contenus pour réseaux sociaux."
+   data-en="Creation of flyers, posters, banners, and social media content.">
 
 Création de flyers, affiches, bannières et contenus pour réseaux sociaux.
 
 </p>
 
-<span class="service-tag">Publicité</span>
+<span class="service-tag"
+      data-fr="Publicité"
+      data-en="Advertising">
+    Publicité
+</span>
 
 </div>
 
 <div class="card reveal-zoom">
 
-<h3>Développement Web</h3>
+<h3
+   data-fr="Développement Web"
+   data-en="Web Development">
+   Développement Web
+</h3>
 
-<p>
+<p
+   data-fr="Sites vitrines modernes, responsives et optimisés pour le référencement."
+   data-en="Modern, responsive showcase websites optimized for search engine visibility.">
 
 Sites vitrines modernes, responsives et optimisés pour le référencement.
 
 </p>
 
-<span class="service-tag">HTML CSS JS</span>
+<span class="service-tag"
+      data-fr="HTML CSS JS"
+      data-en="HTML CSS JS">
+    HTML CSS JS
+</span>
 
 </div>
 
@@ -289,19 +428,31 @@ Sites vitrines modernes, responsives et optimisés pour le référencement.
 
 <section id="skills" class="reveal">
 
-    <h2>Mes Compétences</h2>
+    <h2
+   data-fr="Mes Compétences"
+   data-en="My Skills">
+   Mes Compétences
+</h2>
 
-    <p class="section-description">
-        Chaque projet est une occasion de créer quelque chose d'unique.
-        Voici les outils et technologies que j'utilise quotidiennement.
-    </p>
+    <p class="section-description"
+   data-fr="Chaque projet est une occasion de créer quelque chose d'unique. Voici les outils et technologies que j'utilise quotidiennement."
+   data-en="Each project is an opportunity to create something unique. Here are the tools and technologies I use every day.">
+
+    Chaque projet est une occasion de créer quelque chose d'unique.
+    Voici les outils et technologies que j'utilise quotidiennement.
+
+</p>
 
     <div class="skills-container">
 
         <div class="skill">
 
             <div class="skill-title">
-                <span>Adobe Photoshop</span>
+                <span
+   data-fr="Adobe Photoshop"
+   data-en="Adobe Photoshop">
+   Adobe Photoshop
+</span>
                 <span>95%</span>
             </div>
 
@@ -316,7 +467,11 @@ Sites vitrines modernes, responsives et optimisés pour le référencement.
         <div class="skill">
 
             <div class="skill-title">
-                <span>Adobe Illustrator</span>
+                <span
+   data-fr="Adobe Illustrator"
+   data-en="Adobe Illustrator">
+   Adobe Illustrator
+</span>
                 <span>90%</span>
             </div>
 
@@ -331,7 +486,11 @@ Sites vitrines modernes, responsives et optimisés pour le référencement.
         <div class="skill">
 
             <div class="skill-title">
-                <span>Figma</span>
+                <span
+   data-fr="Figma"
+   data-en="Figma">
+   Figma
+</span>
                 <span>15%</span>
             </div>
 
@@ -393,7 +552,11 @@ Sites vitrines modernes, responsives et optimisés pour le référencement.
 </section>
 <section id="stats" class="reveal">
 
-<h2>Quelques chiffres</h2>
+<h2
+   data-fr="Quelques chiffres"
+   data-en="Some Numbers">
+   Quelques chiffres
+</h2>
 
 <div class="stats-container">
 
@@ -402,7 +565,11 @@ Sites vitrines modernes, responsives et optimisés pour le référencement.
 <!-- <h3 class="counter">250</h3> -->
  <h3 class="counter" data-target="250">0</h3>
 
-<p>Projets réalisés</p>
+<p
+   data-fr="Projets réalisés"
+   data-en="Completed projects">
+   Projets réalisés
+</p>
 
 </div>
 
@@ -411,7 +578,11 @@ Sites vitrines modernes, responsives et optimisés pour le référencement.
 <!-- <h3 class="counter">180</h3> -->
  <h3 class="counter" data-target="180">0</h3>
 
-<p>Clients satisfaits</p>
+<p
+   data-fr="Clients satisfaits"
+   data-en="Satisfied clients">
+   Clients satisfaits
+</p>
 
 </div>
 
@@ -420,7 +591,11 @@ Sites vitrines modernes, responsives et optimisés pour le référencement.
 <!-- <h3 class="counter">3</h3> -->
  <h3 class="counter" data-target="3">0</h3>
 
-<p>Années d'expérience</p>
+<p
+   data-fr="Années d'expérience"
+   data-en="Years of experience">
+   Années d'expérience
+</p>
 
 </div>
 
@@ -430,7 +605,11 @@ Sites vitrines modernes, responsives et optimisés pour le référencement.
 
 <h3 class="counter" data-target="1">0</h3>
 
-<p>Prix remportés</p>
+<p
+   data-fr="Prix remportés"
+   data-en="Awards won">
+   Prix remportés
+</p>
 
 </div>
 
@@ -443,30 +622,48 @@ Sites vitrines modernes, responsives et optimisés pour le référencement.
     
 <section id="portfolio" class="reveal">
 
-<h2>Mes Réalisations</h2>
+<h2
+   data-fr="Mes Réalisations"
+   data-en="My Projects">
+   Mes Réalisations
+</h2>
 
 <div class="gallery">
 
 <div class="project">
 
-<img src="IMAGES/CHARTE GRAPHIQUE T55 PRO.PNG" alt="Logo">
-
+<img 
+    id="projectImage"
+    src="images/CHARTE GRAPHIQUE T55 PRO.PNG"
+    alt="Charte graphique T55 Design">
 <div class="project-overlay">
 
-<h3>Identité Visuelle</h3>
+<h3
+   data-fr="Identité Visuelle"
+   data-en="Visual Identity">
+   Identité Visuelle
+</h3>
 
-<p>
+<p
+   data-fr="Création complète de logo et charte graphique."
+   data-en="Complete logo creation and brand guidelines.">
+
 Création complète de logo et charte graphique.
+
 </p>
 
 <a href="#" class="project-btn"
 onclick="openGallery([
-'IMAGES/CHARTE GRAPHIQUE T55 PRO.PNG',
-'IMAGES/CHARTE2.png',
-'IMAGES/CHARTE3.png',
-'IMAGES/CHARTE4.png'
+'images/CHARTE GRAPHIQUE T55 PRO.PNG',
+'images/charte-iluminar.jpeg',
+'images/CHARTE3.png',
+'images/CHARTE4.png'
 ]); return false;">
-    Voir
+    <p
+   data-fr="Voir"
+   data-en="View">
+   Voir
+</p>
 </a>
 
 </div>
@@ -475,30 +672,36 @@ onclick="openGallery([
 
 <div class="project reveal">
 
-<img src="IMAGES/GHOST CAR.jpg" alt="Affiche">
+<img src="images/GHOST CAR.jpg" alt="Affiche">
 
 <div class="project-overlay">
 
-<h3>Affiche Publicitaire</h3>
+<h3
+   data-fr="Affiche Publicitaire"
+   data-en="Advertising Poster">
+   Affiche Publicitaire
+</h3>
 
-<p>
+<p
+   data-fr="Conception d'une affiche moderne pour une campagne."
+   data-en="Design of a modern poster for a campaign.">
 
 Conception d'une affiche moderne pour une campagne.
 
 </p>
 
-<!-- <a href="javascript:void(0)" class="project-btn"
-onclick="openImage('IMAGES/GHOST CAR.jpg')">
-Voir
-</a> -->
 <a href="#" class="project-btn"
 onclick="openGallery([
-'IMAGES/GHOST CAR.jpg',
-'IMAGES/CHARTE2.png',
-'IMAGES/CHARTE3.png',
-'IMAGES/CHARTE4.png'
+'images/GHOST CAR.jpg',
+'images/CHARTE2.png',
+'images/CHARTE3.png',
+'images/CHARTE4.png'
 ]); return false;">
-    Voir
+    <p
+   data-fr="Voir"
+   data-en="View">
+   Voir
+</p>
 </a>
 
 </div>
@@ -507,13 +710,19 @@ onclick="openGallery([
 
 <div class="project">
 
-<img src="IMAGES/AFFICHE RUTH COUTURE.jpg" alt="Flyer">
+<img src="images/AFFICHE RUTH COUTURE.jpg" alt="Flyer">
 
 <div class="project-overlay">
 
-<h3>Flyer Promotionnel</h3>
+<h3
+   data-fr="Flyer Promotionnel"
+   data-en="Promotional Flyer">
+   Flyer Promotionnel
+</h3>
 
-<p>
+<p
+   data-fr="Création d'un flyer destiné aux réseaux sociaux."
+   data-en="Creation of a flyer designed for social media.">
 
 Création d'un flyer destiné aux réseaux sociaux.
 
@@ -521,12 +730,16 @@ Création d'un flyer destiné aux réseaux sociaux.
 
 <a href="#" class="project-btn"
 onclick="openGallery([
-'IMAGES/AFFICHE RUTH COUTURE.jpg',
-'IMAGES/CHARTE2.png',
-'IMAGES/CHARTE3.png',
-'IMAGES/CHARTE4.png'
+'images/AFFICHE RUTH COUTURE.jpg',
+'images/CHARTE2.png',
+'images/CHARTE3.png',
+'images/CHARTE4.png'
 ]); return false;">
-    Voir
+    <p
+   data-fr="Voir"
+   data-en="View">
+   Voir
+</p>
 </a>
 
 </div>
@@ -535,11 +748,15 @@ onclick="openGallery([
 
 <div class="project">
 
-<img src="IMAGES/CHARTE GRAPHIQUE JPEG.jpg" alt="Branding">
+<img src="images/CHARTE GRAPHIQUE JPEG.jpg" alt="Branding">
 
 <div class="project-overlay">
 
-<h3>Branding</h3>
+<h3
+   data-fr="Branding"
+   data-en="Branding">
+   Branding
+</h3>
 
 <p>
 
@@ -549,12 +766,16 @@ Développement de l'identité d'une entreprise.
 
 <a href="#" class="project-btn"
 onclick="openGallery([
-'IMAGES/CHARTE GRAPHIQUE JPEG.jpg',
-'IMAGES/CHARTE2.png',
-'IMAGES/CHARTE3.png',
-'IMAGES/CHARTE4.png'
+'images/CHARTE GRAPHIQUE JPEG.jpg',
+'images/CHARTE2.png',
+'images/CHARTE3.png',
+'images/CHARTE4.png'
 ]); return false;">
-    Voir
+    <p
+   data-fr="Voir"
+   data-en="View">
+   Voir
+</p>
 </a>
 
 </div>
@@ -563,13 +784,19 @@ onclick="openGallery([
 
 <div class="project">
 
-<img src="IMAGES/68ec95dc23ed77c5292c784d9e8e12ff.jpg" alt="Web">
+<img src="images/68ec95dc23ed77c5292c784d9e8e12ff.jpg" alt="Web">
 
 <div class="project-overlay">
 
-<h3>Site Web</h3>
+<h3
+   data-fr="Site Web"
+   data-en="Website">
+   Site Web
+</h3>
 
-<p>
+<p
+   data-fr="Design et développement d'un site vitrine."
+   data-en="Design and development of a showcase website.">
 
 Design et développement d'un site vitrine.
 
@@ -577,12 +804,16 @@ Design et développement d'un site vitrine.
 
 <a href="#" class="project-btn"
 onclick="openGallery([
-'IMAGES/68ec95dc23ed77c5292c784d9e8e12ff.jpg',
-'IMAGES/CHARTE2.png',
-'IMAGES/CHARTE3.png',
-'IMAGES/CHARTE4.png'
+'images/68ec95dc23ed77c5292c784d9e8e12ff.jpg',
+'images/CHARTE2.png',
+'images/CHARTE3.png',
+'images/CHARTE4.png'
 ]); return false;">
-    Voir
+    <p
+   data-fr="Voir"
+   data-en="View">
+   Voir
+</p>
 </a>
 
 </div>
@@ -591,13 +822,19 @@ onclick="openGallery([
 
 <div class="project">
 
-<img src="IMAGES/0d1f8393ca100dabc929f1c9e5863deb.jpg" alt="Packaging">
+<img src="images/0d1f8393ca100dabc929f1c9e5863deb.jpg" alt="Packaging">
 
 <div class="project-overlay">
 
-<h3>Packaging</h3>
+<h3
+   data-fr="Packaging"
+   data-en="Packaging">
+   Packaging
+</h3>
 
-<p>
+<p
+   data-fr="Création d'emballages modernes et attractifs."
+   data-en="Creation of modern and attractive packaging.">
 
 Création d'emballages modernes et attractifs.
 
@@ -605,12 +842,16 @@ Création d'emballages modernes et attractifs.
 
 <a href="#" class="project-btn"
 onclick="openGallery([
-'IMAGES/0d1f8393ca100dabc929f1c9e5863deb.jpg',
-'IMAGES/CHARTE2.png',
-'IMAGES/CHARTE3.png',
-'IMAGES/CHARTE4.png'
+'images/0d1f8393ca100dabc929f1c9e5863deb.jpg',
+'images/CHARTE2.png',
+'images/CHARTE3.png',
+'images/CHARTE4.png'
 ]); return false;">
-    Voir
+    <p
+   data-fr="Voir"
+   data-en="View">
+   Voir
+</p>
 </a>
 
 </div>
@@ -622,24 +863,35 @@ onclick="openGallery([
 </section>
     <!-- ================= TEMOIGNAGES ================= -->
 
-
     <section id="testimonials" class="reveal">
 
-    <h2>Ils m'ont fait confiance</h2>
+    <h2
+   data-fr="Ils m'ont fait confiance"
+   data-en="They trusted me">
+   Ils m'ont fait confiance
+</h2>
 
     <div class="testimonial-container">
 
         <div class="testimonial-card">
 
-            <img src="IMAGES/WhatsApp Image 2026-07-07 at 10.58.55.jpeg" alt="Client">
+            <img src="images/WhatsApp Image 2026-07-07 at 10.58.55.jpeg" alt="Client">
 
             <h3>MC Enock OSOMBA</h3>
 
-            <span>Visionnaire EO-Groupe</span>
+           <span
+   data-fr="Visionnaire EO-Groupe"
+   data-en="Visionary EO-Group">
+   Visionnaire EO-Groupe
+</span>
 
-            <p>
-                Jonathan est un excellent designer. Son professionnalisme et sa créativité ont dépassé nos attentes.
-            </p>
+           <p
+   data-fr="Jonathan est un excellent designer. Son professionnalisme et sa créativité ont dépassé nos attentes."
+   data-en="Jonathan is an excellent designer. His professionalism and creativity exceeded our expectations.">
+
+Jonathan est un excellent designer. Son professionnalisme et sa créativité ont dépassé nos attentes.
+
+</p>
 
             <div class="stars">★★★★★</div>
 
@@ -647,15 +899,23 @@ onclick="openGallery([
 
         <div class="testimonial-card">
 
-            <img src="IMAGES/WhatsApp Image 2026-07-07 at 11.09.54.jpeg" alt="Client">
+            <img src="images/WhatsApp Image 2026-07-07 at 11.09.54.jpeg" alt="Client">
 
             <h3>Huguette MAGHAV</h3>
 
-            <span>Entrepreneure</span>
+            <span
+   data-fr="Entrepreneure"
+   data-en="Entrepreneur">
+   Entrepreneur
+</span>
 
-            <p>
-                Un travail rapide, propre et très moderne. Je recommande vivement @T55 Design.
-            </p>
+            <p
+   data-fr="Un travail rapide, propre et très moderne. Je recommande vivement @T55 Design."
+   data-en="A fast, clean, and very modern work. I highly recommend @T55 Design.">
+
+Un travail rapide, propre et très moderne. Je recommande vivement @T55 Design.
+
+</p>
 
             <div class="stars">★★★★★</div>
 
@@ -663,15 +923,23 @@ onclick="openGallery([
 
         <div class="testimonial-card reveal-right">
 
-            <img src="IMAGES/WhatsApp Image 2026-07-07 at 11.04.31.jpeg" alt="Client">
+            <img src="images/WhatsApp Image 2026-07-07 at 11.04.31.jpeg" alt="Client">
 
             <h3>Alpha ASSUMANI</h3>
 
-            <span>Développeur </span>
+            <span
+   data-fr="Développeur"
+   data-en="Developer">
+   Développeur
+</span>
 
-            <p>
-                Un excellent sens du détail. Les affiches et l'identité visuelle étaient parfaitement réalisées.
-            </p>
+            <p
+   data-fr="Un excellent sens du détail. Les affiches et l'identité visuelle étaient parfaitement réalisées."
+   data-en="An excellent eye for detail. The posters and visual identity were perfectly created.">
+
+Un excellent sens du détail. Les affiches et l'identité visuelle étaient parfaitement réalisées.
+
+</p>
 
             <div class="stars">★★★★★</div>
 
@@ -690,7 +958,11 @@ onclick="openGallery([
 
         <span>FAQ</span>
 
-        <h2>Questions fréquentes</h2>
+        <h2
+   data-fr="Questions fréquentes"
+   data-en="Frequently Asked Questions">
+   Questions fréquentes
+</h2>
 
     </div>
 
@@ -698,59 +970,72 @@ onclick="openGallery([
 
         <details>
 
-            <summary>
+            <summary
+   data-fr="Qui est T55 Design ?"
+   data-en="Who is T55 Design?">
 
-                Qui est T55 Design ?
+    Qui est T55 Design ?
 
-            </summary>
+</summary>
 
-            <p>
+            <p
+   data-fr="T55 Design est un designer graphique et développeur web passionné par la création d'identités visuelles fortes et d'expériences numériques modernes. Mon objectif est de transformer les idées en projets esthétiques, fonctionnels et impactants qui valorisent chaque marque."
+   data-en="T55 Design is a passionate graphic designer and web developer focused on creating strong visual identities and modern digital experiences. My goal is to transform ideas into aesthetic, functional, and impactful projects that enhance every brand.">
 
-                T55 Design est un designer graphique et développeur web passionné 
-                par la création d'identités visuelles fortes et 
-                d'expériences numériques modernes. Mon objectif est 
-                de transformer les idées en projets esthétiques, fonctionnels et 
-                impactants qui valorisent chaque marque.
+    T55 Design est un designer graphique et développeur web passionné 
+    par la création d'identités visuelles fortes et 
+    d'expériences numériques modernes. Mon objectif est 
+    de transformer les idées en projets esthétiques, fonctionnels et 
+    impactants qui valorisent chaque marque.
 
-            </p>
-
-        </details>
-
-        <details>
-
-            <summary>
-
-                Pourquoi choisir T55 Design ?
-
-            </summary>
-
-            <p>
-
-                Je privilégie une approche basée sur l'écoute, 
-                la créativité et le souci du détail. 
-                Chaque projet est conçu sur mesure afin de répondre aux besoins 
-                du client tout en offrant un design professionnel, moderne et mémorable. 
-                Votre satisfaction est au cœur de mon travail.
-            </p>
+</p>
 
         </details>
 
         <details>
 
-            <summary>
+            <summary
+   data-fr="Pourquoi choisir T55 Design ?"
+   data-en="Why choose T55 Design?">
 
-                Quels services proposes-tu ?
+    Pourquoi choisir T55 Design ?
 
-            </summary>
+</summary>
 
-            <p>
+            <p
+   data-fr="Je privilégie une approche basée sur l'écoute, la créativité et le souci du détail. Chaque projet est conçu sur mesure afin de répondre aux besoins du client tout en offrant un design professionnel, moderne et mémorable. Votre satisfaction est au cœur de mon travail."
+   data-en="I prioritize an approach based on listening, creativity, and attention to detail. Each project is custom-designed to meet the client's needs while providing a professional, modern, and memorable design. Your satisfaction is at the heart of my work.">
 
-                Je propose la création de logos, d'identités visuelles, 
-                d'affiches publicitaires, de flyers, de cartes de visite, 
-                de contenus pour les réseaux sociaux, ainsi que la conception de sites web modernes, 
-                responsives et optimisés pour offrir une excellente expérience utilisateur.
+    Je privilégie une approche basée sur l'écoute, 
+    la créativité et le souci du détail. 
+    Chaque projet est conçu sur mesure afin de répondre aux besoins 
+    du client tout en offrant un design professionnel, moderne et mémorable. 
+    Votre satisfaction est au cœur de mon travail.
 
-            </p>
+</p>
+
+        </details>
+
+        <details>
+
+            <summary
+   data-fr="Quels services proposes-tu ?"
+   data-en="What services do you offer?">
+
+    Quels services proposes-tu ?
+
+</summary>
+
+            <p
+   data-fr="Je propose la création de logos, d'identités visuelles, d'affiches publicitaires, de flyers, de cartes de visite, de contenus pour les réseaux sociaux, ainsi que la conception de sites web modernes, responsives et optimisés pour offrir une excellente expérience utilisateur."
+   data-en="I offer logo creation, visual identity design, advertising posters, flyers, business cards, social media content, as well as the design of modern, responsive websites optimized to provide an excellent user experience.">
+
+    Je propose la création de logos, d'identités visuelles, 
+    d'affiches publicitaires, de flyers, de cartes de visite, 
+    de contenus pour les réseaux sociaux, ainsi que la conception de sites web modernes, 
+    responsives et optimisés pour offrir une excellente expérience utilisateur.
+
+</p>
 
         </details>
 
@@ -759,13 +1044,25 @@ onclick="openGallery([
 </section>
 <section id="contact" class="reveal">
 
-    <h2>Contactez-moi</h2>
+    <h2
+    data-fr="Contactez-moi"
+    data-en="Contact Me">
+
+    Contactez-moi
+
+</h2>
 
     <div class="contact-container">
 
         <div class="contact-info">
 
-            <h3>Discutons de votre projet</h3>
+            <h3
+    data-fr="Discutons de votre projet"
+    data-en="Let's Talk About Your Project">
+
+    Discutons de votre projet
+
+</h3>
 
 <p>
 <i class="fas fa-envelope"></i>
@@ -777,41 +1074,59 @@ jonathantalondola55@gmail.com
 +243 974 711 730
 </p>
 
-<p>
-<i class="fas fa-location-dot"></i>
-Ville de Goma, République Démocratique du Congo (RDC)
+<p
+    data-fr="Ville de Goma, République Démocratique du Congo (RDC)"
+    data-en="Goma City, Democratic Republic of the Congo (DRC)">
+
+    <i class="fas fa-location-dot"></i>
+    Ville de Goma, République Démocratique du Congo (RDC)
+
 </p>
 
         </div>
 
         <form id="contactForm" autocomplete="off">
 
-            <input
-                type="text"
-                name="nom"
-                placeholder="Prenom et Nom"
-                required>
+           <input
+    type="text"
+    name="nom"
+    placeholder="Prénom et Nom"
+    data-fr-placeholder="Prénom et Nom"
+    data-en-placeholder="First and Last Name"
+    required>
 
-            <input
-                type="email"
-                name="email"
-                placeholder="Email"
-                required>
+<input
+    type="email"
+    name="email"
+    placeholder="Email"
+    data-fr-placeholder="Email"
+    data-en-placeholder="Email"
+    required>
 
-            <input
-                type="text"
-                name="sujet"
-                placeholder="Sujet"
-                required>
+<input 
+    type="text"
+    name="sujet"
+    placeholder="Sujet"
+    data-fr-placeholder="Sujet"
+    data-en-placeholder="Subject"
+    required>
 
-            <textarea
-                name="message"
-                placeholder="Ecrivez votre message"
-                required></textarea>
+<textarea
+    name="message"
+    placeholder="Écrivez votre message"
+    data-fr-placeholder="Écrivez votre message"
+    data-en-placeholder="Write your message"
+    required></textarea>
 
-            <button type="submit" class="btn">
-                Envoyer
-            </button>
+            <button 
+    type="submit" 
+    class="btn"
+    data-fr="Envoyer"
+    data-en="Send">
+
+    Envoyer
+
+</button>
 
         </form>
 
@@ -824,8 +1139,12 @@ Ville de Goma, République Démocratique du Congo (RDC)
 
 <h3>@T55 Design</h3>
 
-<p>
-Designer Graphiste • UI Designer • Développeur Web
+<p
+    data-fr="Designer Graphiste • UI Designer • Développeur Web"
+    data-en="Graphic Designer • UI Designer • Web Developer">
+
+    Designer Graphiste • UI Designer • Développeur Web
+
 </p>
 
 <div class="socials">
@@ -838,7 +1157,7 @@ Designer Graphiste • UI Designer • Développeur Web
     <i class="fab fa-instagram"></i>
 </a>
 
-<a href="HTTPS://t55design.github.io/Portfolio_-T55_Design.github.io/">
+<a href="https://t55design.github.io/Portfolio_-T55_Design.github.io/" target="_blank">
     <i class="fab fa-github"></i>
 
 </a>
@@ -850,10 +1169,13 @@ Designer Graphiste • UI Designer • Développeur Web
 
 </div>
 
-<p class="copyright">
+<p 
+    class="copyright"
+    data-fr="© 2026 Jonathan TALONDOLA. Tous droits réservés."
+    data-en="© 2026 Jonathan TALONDOLA. All rights reserved.">
 
-© 2026 Jonathan TALONDOLA.
-Tous droits réservés.
+    © 2026 Jonathan TALONDOLA.
+    Tous droits réservés.
 
 </p>
 
@@ -861,16 +1183,12 @@ Tous droits réservés.
 
 </footer>
 
-   
-
     <button id="scrollTop">
     ↑
 </button>
 
 <script src="script.js"></script>
 <script>
-
-
 
 </script>
 
@@ -898,7 +1216,7 @@ Tous droits réservés.
 </div>
 
 <script>
-
+    
 function openImage(image){
 
     document.getElementById("modalImage").src = image;
@@ -914,20 +1232,8 @@ function closeImage(){
 }
 
 // Fermer en cliquant sur le fond noir
-window.onclick = function(event){
-
-    const modal = document.getElementById("imageModal");
-
-    if(event.target == modal){
-
-        modal.style.display = "none";
-
-    }
-
-}
 
 </script>
 </body>
-
 
 </html>
