@@ -1,20 +1,63 @@
 /* =========================================================
-        @T55 DESIGN PORTFOLIO
-        SCRIPT.JS
-        VERSION MOBILE OPTIMISÉE
+@T55 DESIGN PORTFOLIO
+SCRIPT.JS
+VERSION MOBILE OPTIMISÉE
 ========================================================= */
 
 
 /* =========================================================
-        1. INITIALISATION
+1. INITIALISATION
 ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    console.log("🚀 @T55 Design Portfolio chargé");
+
+console.log("🚀 @T55 Design Portfolio chargé");
 
 
 
+/* =====================================================
+        PWA SERVICE WORKER
+===================================================== */
+
+
+if ("serviceWorker" in navigator) {
+
+
+    window.addEventListener("load", () => {
+
+
+        navigator.serviceWorker
+        .register("./service-worker.js")
+
+
+        .then(() => {
+
+
+            console.log(
+                "✅ Application T55 Design installable"
+            );
+
+
+        })
+
+
+        .catch(error => {
+
+
+            console.error(
+                "Erreur Service Worker :",
+                error
+            );
+
+
+        });
+
+
+    });
+
+
+}
     /* =====================================================
             2. LOADER
     ===================================================== */
@@ -1282,120 +1325,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================================
-            15. FIN
-    ===================================================== */
+        15. FIN
+===================================================== */
 
-    console.log(
-        "✅ Toutes les fonctions @T55 Design sont initialisées."
-    );
+
+console.log(
+    "✅ Toutes les fonctions @T55 Design sont initialisées."
+);
+
 
 });
-
-const CACHE_NAME = "t55-design-v1";
-
-const files = [
-    "./",
-    "./index.html",
-    "./style.css",
-    "./script.js"
-];
-
-
-self.addEventListener("install", event => {
-
-    event.waitUntil(
-        caches.open(CACHE_NAME)
-        .then(cache => cache.addAll(files))
-    );
-
-});
-
-
-self.addEventListener("fetch", event => {
-
-    event.respondWith(
-        caches.match(event.request)
-        .then(response => response || fetch(event.request))
-    );
-
-});
-
-const CACHE_NAME = "t55-design-v1";
-
-const filesToCache = [
-    "./",
-    "./index.html",
-    "./style.css",
-    "./script.js",
-    "./manifest.json",
-    "./images/T55_Design.png"
-];
-
-
-self.addEventListener("install", event => {
-
-    event.waitUntil(
-        caches.open(CACHE_NAME)
-        .then(cache => {
-            return cache.addAll(filesToCache);
-        })
-    );
-
-});
-
-
-self.addEventListener("activate", event => {
-
-    event.waitUntil(
-        caches.keys().then(keys => {
-
-            return Promise.all(
-                keys.map(key => {
-
-                    if(key !== CACHE_NAME){
-                        return caches.delete(key);
-                    }
-
-                })
-            );
-
-        })
-    );
-
-});
-
-
-self.addEventListener("fetch", event => {
-
-    event.respondWith(
-
-        caches.match(event.request)
-        .then(response => {
-
-            return response || fetch(event.request);
-
-        })
-
-    );
-
-});
-if ("serviceWorker" in navigator) {
-
-    window.addEventListener("load", () => {
-
-        navigator.serviceWorker
-        .register("./service-worker.js")
-        .then(() => {
-
-            console.log("✅ Application T55 Design installable");
-
-        })
-        .catch(error => {
-
-            console.log("Erreur Service Worker :", error);
-
-        });
-
-    });
-
-}
