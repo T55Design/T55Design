@@ -61,34 +61,7 @@ if ("serviceWorker" in navigator) {
     /* =====================================================
             2. LOADER
     ===================================================== */
-
-    const loader = document.getElementById("loader");
-
-    if (loader) {
-
-        window.addEventListener("load", () => {
-
-            setTimeout(() => {
-
-                loader.style.opacity = "0";
-                loader.style.visibility = "hidden";
-                loader.style.pointerEvents = "none";
-
-                setTimeout(() => {
-
-                    if (loader && loader.parentNode) {
-                        loader.remove();
-                    }
-
-                }, 700);
-
-            }, 800);
-
-        });
-
-    }
-
-
+const loader = document.getElementById
 
     /* =====================================================
             3. BOUTON RETOUR EN HAUT
